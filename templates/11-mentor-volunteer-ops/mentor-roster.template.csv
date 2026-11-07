@@ -1,0 +1,2 @@
+id,name,organization,domain_expertise,track_preference,availability_friday,availability_saturday,availability_sunday,mentor_method,confirmed,notes
+M001,<name>,<org>,<bullets>,<track-slug or any>,<yes|no|partial>,<yes|no|partial>,<yes|no|partial>,<in-person|virtual|hybrid>,<yes|no|tentative>,<one-line>

@@ -1,0 +1,29 @@
+artifact_name: sponsor-pipeline.csv
+artifact_path: artifacts/08-partnership-and-sponsor-plan/sponsor-pipeline.csv
+created_by_skill: 08-partnership-and-sponsor-plan
+status: not-started
+review_owner: null
+date_created: <YYYY-MM-DD>
+date_last_updated: <YYYY-MM-DD>
+human_review_required: true
+contains_pii: true
+pii_handling: |
+  Contact-level details (names, emails, phone) live ONLY in this CSV and
+  partner-register.csv. Do not duplicate into narrative artifacts.
+source_materials: []
+open_questions: []
+version: 1.0.0
+schema:
+  - { column: id,                       required: true,  description: "Stable internal id (S001+)" }
+  - { column: prospect_name,            required: true,  description: "Org name" }
+  - { column: target_tier,              required: true,  description: "Tier from sponsor-tier-structure.md" }
+  - { column: amount_target,            required: false, description: "USD" }
+  - { column: relationship_owner,       required: true,  description: "Organizer who owns this prospect" }
+  - { column: intro_date,               required: false }
+  - { column: first_meeting_date,       required: false }
+  - { column: proposal_sent_date,       required: false }
+  - { column: decision_date,            required: false }
+  - { column: outcome,                  required: true,  enum: [pending, verbal, written, declined, withdrew] }
+  - { column: confirmed_amount,         required: false, description: "USD if written" }
+  - { column: public_listing_approved,  required: true,  enum: [yes, no, tbd] }
+  - { column: notes,                    required: false }

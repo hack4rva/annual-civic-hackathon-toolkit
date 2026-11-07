@@ -1,0 +1,2 @@
+id,prospect_name,target_tier,amount_target,relationship_owner,intro_date,first_meeting_date,proposal_sent_date,decision_date,outcome,confirmed_amount,public_listing_approved,notes
+S001,<org>,<tier>,<amount>,<organizer name>,<YYYY-MM-DD>,<YYYY-MM-DD>,<YYYY-MM-DD>,<YYYY-MM-DD>,<pending|verbal|written|declined|withdrew>,<amount>,<yes|no|tbd>,<one-line>

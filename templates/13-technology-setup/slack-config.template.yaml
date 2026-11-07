@@ -1,0 +1,65 @@
+# artifact_name: slack-config.yaml
+# artifact_path: artifacts/13-technology-setup/slack-config.yaml
+# created_by_skill: 13-technology-setup
+# status: not-started
+# review_owner: null
+# date_created: <YYYY-MM-DD>
+# date_last_updated: <YYYY-MM-DD>
+# human_review_required: true
+# version: 1.0.0
+#
+# This is the operational config for the event Slack workspace. It maps
+# 1:1 onto the four standard event workflows. Adjust channel names and
+# routing rules; keep workflow IDs stable so downstream automation can
+# reference them.
+
+workspace:
+  name: <event-name>
+  plan: business  # one-month commitment timed to the event
+  paid_window: { start: <YYYY-MM-DD>, end: <YYYY-MM-DD> }
+
+channels:
+  announcements:
+    name: "#announcements"
+    post_only: organizers
+  ask_organizers:
+    name: "#ask-organizers"
+  mentor_help:
+    name: "#mentor-help"
+  submissions:
+    name: "#submissions"
+  per_track:
+    naming_pattern: "#track-<slug>"
+    list: []  # one entry per track from artifacts/05-track-strategy/final-track-strategy.md
+  internal:
+    org_incidents: "#org-incidents"
+    org_logistics: "#org-logistics"
+
+workflows:
+  - id: mentor_help
+    name: "Mentor request"
+    trigger: form-in-channel
+    channel: "#mentor-help"
+    fields: [team_name, track, problem_summary, urgency]
+    routing: round-robin among confirmed mentors with matching track_preference
+  - id: team_formation
+    name: "Find a team / find a teammate"
+    trigger: form-on-onboarding
+    fields: [name, track_interest, skills, looking_for]
+    routing: posts a digest into the matching #track-<slug> channel
+  - id: submission_intake
+    name: "Final submission"
+    trigger: form-in-channel
+    channel: "#submissions"
+    fields: [team_name, track, video_link, project_link]
+    routing: writes to the submission spec consumed by Skill 14 judging-runbook.md
+  - id: post_join_routing
+    name: "Post-join routing"
+    trigger: member_joined_workspace
+    actions:
+      - dm welcome message
+      - prompt for track selection
+      - auto-add to selected #track-<slug>
+
+review:
+  human_review_required_for: [workflow copy, channel descriptions, post_join_routing DM copy]

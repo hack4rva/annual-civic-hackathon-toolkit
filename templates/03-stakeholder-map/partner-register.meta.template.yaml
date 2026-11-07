@@ -1,0 +1,29 @@
+artifact_name: partner-register.csv
+artifact_path: artifacts/03-stakeholder-map/partner-register.csv
+created_by_skill: 03-stakeholder-map
+status: not-started
+review_owner: null
+date_created: <YYYY-MM-DD>
+date_last_updated: <YYYY-MM-DD>
+human_review_required: true
+contains_pii: true
+pii_handling: |
+  Email addresses and phone numbers live ONLY in this CSV. Do NOT duplicate
+  contact details into the narrative stakeholder-map.md. If this artifact is
+  ever exported to a public location, redact email / phone columns first.
+source_materials: []
+open_questions: []
+version: 1.0.0
+schema:
+  - { column: id,                  required: true,  description: "Stable internal id (P001+)" }
+  - { column: name,                required: true,  description: "Individual or org primary contact" }
+  - { column: organization,        required: true,  description: "Affiliation" }
+  - { column: role,                required: true,  description: "Role in event ecosystem" }
+  - { column: category,            required: true,  enum: [gov, civic, community, sponsor, mentor, press, alumni] }
+  - { column: relationship_owner,  required: true,  description: "Which organizer owns this contact" }
+  - { column: first_contact_date,  required: false, description: "YYYY-MM-DD" }
+  - { column: last_contact_date,   required: false, description: "YYYY-MM-DD" }
+  - { column: contact_method,      required: false, enum: [email, meeting, slack, phone, other] }
+  - { column: commitment_status,   required: true,  enum: [not-contacted, warm, verbal, written, declined] }
+  - { column: public_facing,       required: true,  enum: [yes, no] }
+  - { column: notes,               required: false, description: "One-line context" }

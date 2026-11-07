@@ -1,0 +1,25 @@
+artifact_name: volunteer-roster.csv
+artifact_path: artifacts/11-mentor-volunteer-ops/volunteer-roster.csv
+created_by_skill: 11-mentor-volunteer-ops
+status: not-started
+review_owner: null
+date_created: <YYYY-MM-DD>
+date_last_updated: <YYYY-MM-DD>
+human_review_required: true
+contains_pii: true
+pii_handling: |
+  Contact details live in partner-register.csv. This CSV is operational
+  scheduling data only.
+source_materials: []
+open_questions: []
+version: 1.0.0
+schema:
+  - { column: id,                required: true,  description: "V001+" }
+  - { column: name,              required: true }
+  - { column: role,              required: true,  enum: [check-in, food, tech, venue, judging-support, other] }
+  - { column: shift_friday,      required: false }
+  - { column: shift_saturday,    required: false }
+  - { column: shift_sunday,      required: false }
+  - { column: t_shirt_size,      required: false, enum: [XS, S, M, L, XL, 2XL, 3XL, na] }
+  - { column: confirmed,         required: true,  enum: [yes, no, tentative] }
+  - { column: notes,             required: false }

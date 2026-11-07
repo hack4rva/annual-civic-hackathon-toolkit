@@ -1,0 +1,2 @@
+id,name,role,shift_friday,shift_saturday,shift_sunday,t_shirt_size,confirmed,notes
+V001,<name>,<check-in|food|tech|venue|judging-support|other>,<time-window or none>,<time-window or none>,<time-window or none>,<S|M|L|XL|2XL>,<yes|no|tentative>,<one-line>

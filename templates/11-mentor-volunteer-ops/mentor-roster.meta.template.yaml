@@ -1,0 +1,27 @@
+artifact_name: mentor-roster.csv
+artifact_path: artifacts/11-mentor-volunteer-ops/mentor-roster.csv
+created_by_skill: 11-mentor-volunteer-ops
+status: not-started
+review_owner: null
+date_created: <YYYY-MM-DD>
+date_last_updated: <YYYY-MM-DD>
+human_review_required: true
+contains_pii: true
+pii_handling: |
+  Mentor contact details live in partner-register.csv (Skill 03), not here.
+  This CSV is operational scheduling data only.
+source_materials: []
+open_questions: []
+version: 1.0.0
+schema:
+  - { column: id,                    required: true,  description: "M001+" }
+  - { column: name,                  required: true }
+  - { column: organization,          required: false }
+  - { column: domain_expertise,      required: true,  description: "Semicolon-separated bullets" }
+  - { column: track_preference,      required: false, description: "Track slug or 'any'" }
+  - { column: availability_friday,   required: true,  enum: [yes, no, partial] }
+  - { column: availability_saturday, required: true,  enum: [yes, no, partial] }
+  - { column: availability_sunday,   required: true,  enum: [yes, no, partial] }
+  - { column: mentor_method,         required: true,  enum: [in-person, virtual, hybrid] }
+  - { column: confirmed,             required: true,  enum: [yes, no, tentative] }
+  - { column: notes,                 required: false }

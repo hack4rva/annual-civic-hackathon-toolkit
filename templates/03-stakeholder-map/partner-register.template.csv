@@ -1,0 +1,2 @@
+id,name,organization,role,category,relationship_owner,first_contact_date,last_contact_date,contact_method,commitment_status,public_facing,notes
+P001,<name>,<org>,<role>,<gov|civic|community|sponsor|mentor|press|alumni>,<organizer name>,<YYYY-MM-DD>,<YYYY-MM-DD>,<email|meeting|slack|phone>,<not-contacted|warm|verbal|written|declined>,<yes|no>,<one-line>
